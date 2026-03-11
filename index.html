@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>记忆卡片生成器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>智能记忆卡片（纯前端）</h1>
+        <p>上传图片 / PDF / Word 后在浏览器内识别文本，并自动整理成可翻转卡片。</p>
+      </header>
+
+      <section class="panel uploader-panel">
+        <label class="file-picker" for="fileInput">
+          <span>选择文件</span>
+          <input id="fileInput" type="file" accept="image/*,.pdf,.docx,.txt" />
+        </label>
+        <button id="parseBtn" class="primary-btn">开始识别并生成卡片</button>
+        <p class="hint">说明：所有解析在本地浏览器进行，不会上传到服务器。</p>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="status-row">
+          <span>进度</span>
+          <strong id="statusText">等待上传文件</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="panel card-controls" hidden id="controls">
+        <div class="counter" id="counter">当前进度：1 / 1</div>
+        <div class="control-row">
+          <button id="prevBtn" class="ghost-btn">上一题</button>
+          <button id="nextBtn" class="primary-btn">下一题</button>
+          <button id="resetBtn" class="ghost-btn">重置</button>
+        </div>
+      </section>
+
+      <section class="card-area" id="cardArea" hidden>
+        <article class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="点击翻转卡片">
+          <div class="card-face card-front">
+            <h2 id="questionText"></h2>
+            <p>点击卡片查看答案</p>
+          </div>
+          <div class="card-face card-back">
+            <h2>答案</h2>
+            <p id="answerText"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel raw-text-panel">
+        <details>
+          <summary>查看识别到的原始文本</summary>
+          <pre id="rawText">尚未解析</pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
